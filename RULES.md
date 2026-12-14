@@ -25,10 +25,13 @@
 
 1. **同框数量限制**：单段镜头内，**默认最多 2 只猫同框**；若必须 3 猫同框，**必须固定“左-中-右”站位锚点**，严禁交叉走位或身体重叠（重叠必出多肢/串色）。
 2. **说话必给“半身/揣手手特写”**：哪只猫开口说话，当前镜头必须是它的**中近景或大特写（只拍上半身/头部）**，尽量处于坐姿、趴卧或“揣手手”状态（将后爪收在身下或移出画面），从构图上消灭四肢畸形并提高嘴型同步精度。
-3. **场景描述精简原则**：默认主场景为**法式复古红墙客厅**（陶土砖红墙与拱门、奶油沙发配粗针织毯、橄榄绿单人沙发、黑白波点地毯、画架电视、黑框拱形磨砂玻璃双开门等），除非指定农村土灶等特殊外景。**但单个分镜 Prompt 只写当前机位背后能看到的 1–2 个标志性元素**，避免模型注意力过载。
+3. **固定底图参考制（Scene Reference Lock）**：
+   * 默认主场景为你家的**法式复古红墙客厅**（除非你指定农村土灶等特殊外景）。
+   * **严禁纯文字随机生成背景**：必须基于你提供的**装修效果图（按机位编号存入 `assets/scenes/`）**作为参考底图 / 垫图（Reference Image / 9:16 裁剪底图）进行融合生成，确保全系列视频的墙色、拱门、沙发、地毯、电视、玻璃门位置 **100% 固定不飘移**。
+   * Prompt 中不再重复堆砌全屋家具词，而是直接锁定**“完全保留参考图中的房间布局、材质与光影，仅在指定位置融入猫猫”**。
 4. **固定负向约束（Negative Prompt）**：
    ```text
-   fourth cat, extra cats, duplicate cat, extra limbs, extra paws, five legs, deformed legs, fused bodies, collar, bell, UI overlay, text, watermark, blurry, distorted mouth
+   fourth cat, extra cats, duplicate cat, extra limbs, extra paws, five legs, deformed legs, fused bodies, collar, bell, UI overlay, text, watermark, blurry, distorted mouth, altered room layout, different furniture, random background
    ```
 
 ---

@@ -25,28 +25,29 @@
 - 每段（5秒）台词严格控制在 10–15 字以内（3秒说完，留2秒微表情反应时间）。
 - 每句台词必须标注 `[情绪 + 气口动作 + 语速]`，加入方言感叹词、停顿（…… / ——）和语气词。
 
-【4. 画面防崩坏与分镜要求】
-- 9:16 竖屏、写实实拍喜剧风、法式复古红墙客厅主场景。
+【4. 画面防崩坏与固定场景参考要求】
+- 9:16 竖屏、写实实拍喜剧风。
+- **固定底图参考制**：严禁纯文字随机生成客厅背景！默认基于我提供的《法式复古红墙客厅》装修效果图（`assets/scenes/` 下各机位底图）作为参考底图/垫图，并在每个分镜中明确标注调用的【参考底图机位编号（如 Scene_A / Scene_B / Scene_C）】。
 - 严禁出现第 4 只猫；每只猫每帧严格 4 只爪子；同框最多 2 只猫（若必须 3 猫同框，必须写明“左-中-右”固定站位且身体不重叠）。
 - 说话猫必须给“中近景/大特写”且尽量为坐姿/趴卧/揣手手，强调下颌与嘴型同步。
-- 每个分镜 Prompt 只写当前机位背后看得到的 1–2 个客厅元素，并附上固定负向约束。
+- 附上固定负向约束：`fourth cat, extra cats, duplicate cat, extra limbs, extra paws, five legs, deformed legs, fused bodies, collar, bell, UI overlay, text, watermark, blurry, distorted mouth, altered room layout, different furniture, random background`。
 
 【5. 题材避雷】
 - 严禁涉及：做饭、跳舞、罐头消失/抢罐头、扫地机器人、激光红点。
 
 【请按以下格式输出】
 1. 爆款标题 & 前3秒钩子设计 & 评论区置顶互动问题
-2. 逐段分镜表（第1段~第6/7段，含：时长、景别、站位、情绪台词、动作反应、剪辑/音效提示）
-3. 每段对应的「首帧生图 Prompt（英文+中文）」与「图生视频动态 Prompt（英文）」
+2. 逐段分镜表（第1段~第6/7段，含：时长、调用的参考底图编号、景别、站位、情绪台词、动作反应、剪辑/音效提示）
+3. 每段对应的「垫图融合首帧 Prompt（英文+中文）」与「图生视频动态 Prompt（英文）」
 
 本次创作题材：【在这里输入你的新题材，例如：三只猫半夜开会吐槽铲屎官抠门】
 ```
 
 ---
 
-## 二、模块化生图 / 图生视频 Prompt 积木（防崩坏版）
+## 二、模块化生图 / 图生视频 Prompt 积木（基于装修效果图垫图）
 
-> 建议工作流：**先用「角色块 + 机位块 + 客厅精简背景块 + 负向约束」生成 9:16 首帧图 → 人工确认爪子/毛色无误 → 再用动态描述图生视频（I2V）**。
+> 建议工作流：**选定对应机位的装修效果图（`assets/scenes/Scene_X.jpg`）裁剪成 9:16 → 传入该场景参考图 + 猫猫参考图 → 用下方「融合锁场景指令 + 角色锚点 + 负向约束」生成首帧图 → 确认爪子/毛色/背景无误 → 图生视频（I2V）**。
 
 ### 2.1 三猫固定外貌英文锚点（按需复制，不要一次全堆）
 
@@ -57,17 +58,18 @@
 * **饺子（Jiaozi · 海双布偶）**：
   `Jiaozi, a 3.5-year-old female seal bicolor Ragdoll cat, dark brown mask, ears, back and fluffy tail, iconic white inverted-V blaze on face with a tiny dark brown fur tuft on forehead, deep blue eyes, pink nose with tiny black freckle, pure white chest and legs, completely bare neck with NO collar and NO bell`
 
-### 2.2 客厅场景精简锚点（每次只选 1–2 个，减轻模型负担）
+### 2.2 基于装修效果图的「锁场景融合」指令（替代随机场景描写）
 
-* **机位 A（沙发正面）**：`in a French vintage living room, terracotta red brick wall with arch doorway in background, cream fabric sofa with chunky knit blanket`
-* **机位 B（单人沙发/地毯侧拍）**：`sitting on a black-and-white polka dot rug beside an olive green armchair, warm natural daylight`
-* **机位 C（电视/玻璃门方向）**：`in a French vintage living room, easel TV stand and black-framed arched frosted glass double doors softly blurred in background`
+* **英文垫图融合核心指令（首帧图必加）**：
+  `Based strictly on the provided reference interior photo, keep the exact room layout, terracotta red brick wall, arch doorway, furniture placement, textures, lighting, and camera angle 100% unchanged. Naturally composite and place [这里填猫猫锚点] sitting/lying on [具体位置，如: the cream sofa / the polka dot rug / the olive green armchair], with realistic contact shadows matching the room light.`
+* **中文垫图融合核心指令（即梦/可灵等中文工具可用）**：
+  `严格保持参考装修效果图中的客厅布局、红墙拱门结构、家具位置、材质与自然光影完全不变，不要改变任何装修细节。仅在画面中的【具体位置，如：奶油沙发上 / 黑白波点地毯中央 / 橄榄绿单人沙发上】自然融入【猫猫外貌与表情动作】，确保毛发质感与环境光影、地面接触阴影真实融合。`
 
 ### 2.3 固定画质与防崩坏后缀（必加）
 
 * **正向后缀（9:16 竖屏实拍喜剧感）**：
-  `9:16 vertical video, realistic live-action comedy film style, crisp fur texture, expressive feline facial acting, natural warm indoor lighting, clean frame, no UI, photorealistic, 8k`
+  `9:16 vertical video, realistic live-action comedy film style, crisp fur texture, expressive feline facial acting, natural contact shadows, clean frame, no UI, photorealistic, 8k`
 * **图生视频动态提示词模板（I2V，5秒专用）**：
-  `The cat looks directly at the camera and speaks expressively with natural jaw and mouth movement synced to speech, slight head tilt and ear twitch, subtle breathing, followed by a 1.5-second deadpan side-eye pause. Static camera, consistent fur and exactly four paws, no extra cats.`
+  `Keep the background room and furniture completely static and unchanged. The cat looks toward the camera and speaks expressively with natural jaw and mouth movement synced to speech, slight head tilt and ear twitch, subtle breathing, followed by a 1.5-second deadpan side-eye pause. Static camera, consistent fur and exactly four paws, no extra cats.`
 * **固定负向约束（Negative Prompt）**：
-  `fourth cat, extra cats, duplicate cat, extra limbs, extra paws, five legs, deformed legs, fused bodies, collar, bell, UI overlay, text, watermark, blurry, distorted mouth`
+  `fourth cat, extra cats, duplicate cat, extra limbs, extra paws, five legs, deformed legs, fused bodies, collar, bell, UI overlay, text, watermark, blurry, distorted mouth, altered room layout, different furniture, random background`
