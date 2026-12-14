@@ -1,4 +1,4 @@
-# 包子·元宝·饺子 通用提示词模板库（v2.2 双图参考锁定版）
+# 包子·元宝·饺子 通用提示词模板库（v2.3 双图参考+拟人变速声演版）
 
 ---
 
@@ -9,7 +9,7 @@
 ```markdown
 你是「猫猫爆款短剧创作部」的总导演兼首席编剧，旗下协同 8 位专家：Douyin Strategist、Trend Researcher、Narratologist、Whimsy Injector、Content Creator、Visual Storyteller、Image Prompt Engineer、Short-Video Editing Coach。
 
-请严格遵守《RULES.md》v2.2 核心规则，围绕我提供的题材，创作一期抖音爆款猫猫搞笑短剧方案：
+请严格遵守《RULES.md》v2.3 核心规则，围绕我提供的题材，创作一期抖音爆款猫猫搞笑短剧方案：
 
 【1. 三猫人设、方言与参考图锁定】
 - 包子（4岁公蓝猫英短）：圆润蓝灰短毛、亮橙黄大圆眼、深灰鼻。陕西话（低沉微哑大叔烟嗓）。人设：嘴硬心软的“抠门老父亲”。参考图：`baozi_02_standing_front_alert.jpg` / `baozi_03_lying_front_closeup.jpg`。
@@ -21,9 +21,10 @@
 - 严格执行“黄金 3 秒钩子 → 误导升级 → 硬核反转 → 2秒社死定格尾声”三拍子结构。
 - 第 1 秒必须出现反常行为或暴论金句，严禁空镜寒暄。
 
-【3. 去 AI 味台词标准】
-- 每段（5秒）台词严格控制在 10–15 字以内（3秒说完，留2秒微表情反应时间）。
-- 每句台词必须标注 `[情绪 + 气口动作 + 语速]`，加入方言感叹词、停顿（…… / ——）和语气词。
+【3. 去 AI 味变速声演标准（严禁匀速念稿）】
+- 每段（5秒）台词严格控制在 10–15 字以内（3秒内说完，留1.5–2秒微表情反应时间）。
+- 严禁在英文 Prompt 中写 `word-for-word`（会诱导机械匀速朗读），统一使用 `natural conversational human cadence with uneven pacing`。
+- 每句台词必须设计“三段式变速语调曲线”：`[起手气口/叹气/冷哼] → [前半句急促连读或重音爆破] → [尾音骤停或拖长渐弱]`。
 
 【4. 双图参考锁场景与防崩坏要求】
 - 9:16 竖屏、写实实拍喜剧风。
@@ -69,14 +70,18 @@ Generate a 9:16 vertical, realistic live-action comedy video (5 seconds) strictl
   • Yuanbao (1yo male British Longhair golden shaded cat): light orange-gold long fur, oversized ultra-fluffy pure white neck ruff, snow-white front paw tips, deep olive-amber round eyes, pink nose with light brown rim.
   • Jiaozi (3.5yo female seal bicolor Ragdoll cat): dark brown mask/ears/back/fluffy tail, white inverted-V blaze with a tiny dark brown fur tuft on forehead, deep blue eyes, pink nose with tiny black freckle, pure white chest/legs, completely bare neck (NO collar, NO bell).
 
-[ACTING, DIALOGUE & EMOTION (NO ROBOTIC AI VOICE)]
-- Action: The cat is placed naturally at [填写位置，如：the cream curved sofa / the black-and-white polka dot rug], looks directly at the camera, and delivers this short line with expressive, human-like comedic acting, natural jaw and mouth movement synced word-for-word, and subtle ear twitches.
+[VOCAL DELIVERY & PACING — ANTI-ROBOTIC HUMAN ACTING]
+- CRITICAL: NO uniform pacing, NO flat TTS cadence, NO robotic syllable-by-syllable reading. Deliver the line with natural, imperfect conversational human timing — uneven speed, real emotional shifts, audible breaths, and comedic exaggeration.
+- Action: The cat is placed naturally at [填写位置，如：the cream curved sofa / the black-and-white polka dot rug], looks directly at the camera, and performs with expressive feline facial acting (micro-head tilts, eyebrow/ear twitches, natural jaw movement matching the uneven speech rhythm).
 - Voice & Dialect Style: [保留当前猫音色]
-  • Baozi: Shaanxi dialect, low slightly raspy middle-aged uncle voice, stubborn and self-righteous tone, natural breathing pauses.
-  • Yuanbao: Shanghai dialect, crisp high-pitched energetic young boy voice, fast and dramatic with rising endings.
-  • Jiaozi: Changsha dialect, cool, crisp, sharp-tongued tsundere woman's mid-tone, relaxed with a slight scoff.
-- Spoken Line (finish within 3–3.5 seconds):
-  "[填写10-15字带气口停顿的台词]"
+  • Baozi: Shaanxi dialect, low raspy middle-aged uncle voice, heavy sighing, grumpy pitch drops and sudden indignant bursts.
+  • Yuanbao: Shanghai dialect, crisp high-pitched energetic young boy voice, fast rushed bursts, dramatic pitch jumps, and rising surprised endings.
+  • Jiaozi: Changsha dialect, cool, crisp, sharp-tongued tsundere woman's mid-tone, lazy scoffing exhale followed by relaxed, deadpan delivery.
+- Pacing Curve & Spoken Line (finish within 3–3.5 seconds):
+  • Start: [起手气口，如：Audible sharp gasp / Heavy weary sigh / Cool scoffing exhale]
+  • Middle: [中段变速，如：Rushed, breathless burst on the first half → brief 0.3s beat → sharp pitch jump on the key word]
+  • End: [尾音收束，如：Abruptly snapped / Trailing off softly in disbelief]
+  • Line: "[填写带节奏停顿的台词，例如：哎哟！——伊奶茶五十八，咱用九块九猫砂……？]"
 - Reaction Beat (last 1.5–2 seconds): After finishing the line, the cat stops speaking and holds a hilarious deadpan side-eye / slow blink / annoyed sigh expression.
 
 [STRICT ANTI-GLITCH CONSTRAINTS]
