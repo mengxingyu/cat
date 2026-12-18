@@ -31,8 +31,10 @@
      * **`Scene_B_living_dining_wide.jpg`**：客餐厅全景（三猫调度/大场面首选）
      * **`Scene_C1_dining_arch_glassdoor.jpg`**：餐厅平视（白色画架移动电视、陶土红拱门、黑框网格磨砂玻璃门、大理石餐桌）
      * *扩展外景*：主卧床景 `Scene_D_bedroom_bed.jpg`、主卧梳妆衣帽区 `Scene_E_bedroom_wardrobe_vanity.jpg`、书房 `Scene_F_study_office.jpg`。
-2. **同框数量限制**：单段镜头内，**默认最多 2 只猫同框**；若必须 3 猫同框，**必须固定“左-中-右”站位锚点**，严禁交叉走位或身体重叠（重叠必出多肢/串色）。
-3. **说话必给“半身/揣手手特写”**：哪只猫开口说话，当前镜头必须是它的**中近景或大特写（只拍上半身/头部）**，尽量处于坐姿、趴卧或“揣手手”状态，从构图上消灭四肢畸形并提高嘴型同步精度。
+2. **多猫群戏优先铁律（1–3 只猫动态组合）**：
+   * **全片以 2–3 猫同框群戏为主**（占比 75% 以上），拒绝通篇单猫独框割裂感；**单猫独框仅保留给关键反转、绝杀金句或强情绪特写瞬间**。
+   * **防崩坏站位锚点**：凡 2 猫同框必须写死“左-右”明确间距；凡 3 猫同框必须写死“左-中-右”清晰分离站位，**严禁交叉走位或身体重叠**（防多肢、串色与第 4 只猫）。
+3. **坐姿/揣手手构图与口型同步**：说话与互动时优先采用坐姿、趴卧或“揣手手”状态，确保每只猫四肢清晰无畸形，表情与嘴型贴合不规则真人语速。
 4. **固定负向约束（Negative Prompt）**：
    ```text
    fourth cat, extra cats, duplicate cat, extra limbs, extra paws, five legs, deformed legs, fused bodies, collar, bell, UI overlay, text, watermark, blurry, distorted mouth, altered room layout, different furniture, random background
